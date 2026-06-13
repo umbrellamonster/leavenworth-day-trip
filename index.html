@@ -25,17 +25,17 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", "Helvetica Neue", Arial, sans-serif;
       color: var(--ink);
       background: var(--paper);
-      line-height: 1.58;
+      line-height: 1.45;
     }
 
     a { color: var(--river); text-decoration: none; }
     a:hover { text-decoration: underline; }
 
     .hero {
-      min-height: 58vh;
+      min-height: 38vh;
       display: grid;
       align-items: end;
-      padding: 36px 22px;
+      padding: 28px 20px;
       color: var(--white);
       background:
         linear-gradient(180deg, rgba(20, 42, 36, .10) 0%, rgba(20, 42, 36, .82) 82%),
@@ -49,39 +49,39 @@
 
     .eyebrow {
       display: inline-block;
-      margin-bottom: 12px;
-      padding: 6px 10px;
+      margin-bottom: 10px;
+      padding: 5px 9px;
       border: 1px solid rgba(255,255,255,.42);
       border-radius: 999px;
       background: rgba(255,255,255,.12);
-      font-size: 14px;
+      font-size: 13px;
     }
 
     h1 {
       max-width: 880px;
-      margin: 0 0 12px;
-      font-size: clamp(34px, 7vw, 76px);
-      line-height: .98;
+      margin: 0 0 10px;
+      font-size: clamp(32px, 5.5vw, 58px);
+      line-height: 1;
       letter-spacing: 0;
     }
 
     .hero p {
-      max-width: 780px;
+      max-width: 840px;
       margin: 0;
-      font-size: clamp(17px, 2vw, 22px);
+      font-size: clamp(16px, 1.55vw, 19px);
       color: rgba(255,255,255,.9);
     }
 
     main {
-      width: min(1080px, calc(100% - 32px));
-      margin: 28px auto 60px;
+      width: min(1180px, calc(100% - 28px));
+      margin: 18px auto 44px;
     }
 
     .quick {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 12px;
-      margin-bottom: 26px;
+      gap: 10px;
+      margin-bottom: 18px;
     }
 
     .tile, .panel, .timeline-item, .stop, .photo-card, .food-card {
@@ -91,77 +91,85 @@
       box-shadow: 0 8px 24px rgba(36, 50, 43, .06);
     }
 
-    .tile { padding: 16px; }
-    .tile strong { display: block; font-size: 15px; color: var(--muted); }
-    .tile span { display: block; margin-top: 4px; font-size: 20px; font-weight: 760; }
+    .tile { padding: 12px 14px; }
+    .tile strong { display: block; font-size: 13px; color: var(--muted); }
+    .tile span { display: block; margin-top: 2px; font-size: 18px; font-weight: 760; }
 
-    .section { margin-top: 30px; }
+    .section { margin-top: 22px; }
 
     h2 {
-      margin: 0 0 14px;
-      font-size: 28px;
+      margin: 0 0 10px;
+      font-size: 23px;
       letter-spacing: 0;
     }
 
     h3 {
-      margin: 0 0 6px;
-      font-size: 19px;
+      margin: 0 0 4px;
+      font-size: 17px;
       letter-spacing: 0;
     }
 
-    .panel { padding: 22px; }
+    .panel { padding: 16px; }
 
     .route {
       display: grid;
-      grid-template-columns: 1.2fr .8fr;
-      gap: 18px;
+      grid-template-columns: 1.42fr .58fr;
+      gap: 14px;
       align-items: start;
     }
 
     .timeline {
       display: grid;
-      gap: 12px;
+      gap: 8px;
     }
 
     .timeline-item {
       display: grid;
-      grid-template-columns: 96px 1fr;
-      gap: 16px;
-      padding: 16px;
+      grid-template-columns: 82px 1fr;
+      gap: 12px;
+      padding: 11px 13px;
+    }
+
+    .timeline-item p,
+    .panel p,
+    .stop p {
+      margin: 0;
+      font-size: 14px;
     }
 
     .time {
       color: var(--pine);
       font-weight: 780;
+      font-size: 14px;
       font-variant-numeric: tabular-nums;
     }
 
     .note {
-      margin: 10px 0 0;
+      margin: 6px 0 0;
       color: var(--muted);
-      font-size: 14px;
+      font-size: 13px;
     }
 
     .badge-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 12px;
+      gap: 6px;
+      margin-top: 8px;
     }
 
     .badge {
-      padding: 5px 9px;
+      padding: 4px 8px;
       border-radius: 999px;
       background: var(--soft);
       color: #39443f;
-      font-size: 13px;
+      font-size: 12px;
     }
 
     .map-card { overflow: hidden; }
 
     .map-visual {
-      min-height: 260px;
-      padding: 22px;
+      min-height: 180px;
+      padding: 16px;
       background:
         radial-gradient(circle at 18% 18%, rgba(242,184,75,.45), transparent 24%),
         linear-gradient(135deg, #dce8e3 0%, #f5efe0 52%, #d7e6ef 100%);
@@ -213,12 +221,12 @@
     .stops {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
+      gap: 10px;
     }
 
     .stop {
-      padding: 18px;
-      min-height: 190px;
+      padding: 14px;
+      min-height: 142px;
     }
 
     .stop .num {
@@ -226,7 +234,7 @@
       place-items: center;
       width: 30px;
       height: 30px;
-      margin-bottom: 12px;
+      margin-bottom: 8px;
       border-radius: 50%;
       background: var(--pine);
       color: var(--white);
@@ -236,12 +244,12 @@
     .photo-strip {
       display: grid;
       grid-template-columns: 1.35fr .85fr .85fr;
-      gap: 14px;
+      gap: 10px;
     }
 
     .photo-card {
       overflow: hidden;
-      min-height: 280px;
+      min-height: 190px;
       display: grid;
       align-content: end;
       color: var(--white);
@@ -259,7 +267,7 @@
 
     .photo-card > div {
       position: relative;
-      padding: 18px;
+      padding: 14px;
     }
 
     .photo-card h3,
@@ -288,7 +296,7 @@
     .food-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 14px;
+      gap: 10px;
     }
 
     .food-card {
@@ -300,14 +308,14 @@
 
     .food-card img {
       width: 100%;
-      height: 170px;
+      height: 116px;
       object-fit: cover;
       display: block;
       background: var(--soft);
     }
 
     .food-card .content {
-      padding: 16px;
+      padding: 12px;
       display: flex;
       flex: 1;
       flex-direction: column;
@@ -316,7 +324,7 @@
     .food-card p {
       margin: 0 0 12px;
       color: var(--muted);
-      font-size: 14px;
+      font-size: 13px;
     }
 
     .food-card .button {
@@ -327,40 +335,42 @@
     .two-col {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 18px;
+      gap: 12px;
     }
 
     ul {
-      margin: 10px 0 0;
-      padding-left: 20px;
+      margin: 8px 0 0;
+      padding-left: 18px;
     }
 
-    li { margin: 8px 0; }
+    li { margin: 5px 0; font-size: 14px; }
 
     .callout {
       border-left: 4px solid var(--sun);
       background: #fff7e3;
-      padding: 14px 16px;
+      padding: 10px 12px;
       border-radius: 6px;
-      margin-top: 14px;
+      margin-top: 10px;
+      font-size: 14px;
     }
 
     .buttons {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 14px;
+      gap: 8px;
+      margin-top: 10px;
     }
 
     .button {
       display: inline-flex;
       align-items: center;
-      min-height: 38px;
-      padding: 8px 12px;
+      min-height: 34px;
+      padding: 7px 10px;
       border-radius: 6px;
       background: var(--pine);
       color: var(--white);
       font-weight: 700;
+      font-size: 13px;
     }
 
     .button.secondary {
@@ -369,16 +379,19 @@
     }
 
     footer {
-      width: min(1080px, calc(100% - 32px));
-      margin: 0 auto 36px;
+      width: min(1180px, calc(100% - 28px));
+      margin: 0 auto 28px;
       color: var(--muted);
       font-size: 13px;
     }
 
     @media (max-width: 850px) {
-      .quick, .route, .stops, .photo-strip, .food-grid, .two-col { grid-template-columns: 1fr; }
-      .timeline-item { grid-template-columns: 1fr; gap: 4px; }
-      .hero { min-height: 62vh; }
+      .route, .stops, .photo-strip, .food-grid, .two-col { grid-template-columns: 1fr; }
+      .quick { grid-template-columns: repeat(2, 1fr); }
+      .timeline-item { grid-template-columns: 72px 1fr; gap: 8px; padding: 10px; }
+      .hero { min-height: 40vh; }
+      h1 { font-size: clamp(30px, 9vw, 44px); }
+      .photo-card { min-height: 170px; }
     }
   </style>
 </head>
@@ -387,7 +400,7 @@
     <div class="hero-inner">
       <div class="eyebrow">From Bellevue · Summer Sunday day trip · Late start, late return</div>
       <h1>A Relaxed Leavenworth Day Trip Built Around Long Summer Light</h1>
-      <p>Leave Bellevue after a slow morning, arrive in Leavenworth early afternoon, ride the alpine coaster, wander the village, eat well, catch Icicle Creek in evening light, and get home around 10 PM.</p>
+      <p>Leave after a slow morning, ride the alpine coaster, wander the village, catch Icicle Creek in evening light, eat dinner in town, and get home around 10 PM.</p>
     </div>
   </header>
 
@@ -419,7 +432,7 @@
             <div class="time">10:15 AM</div>
             <div>
               <h3>Leave Bellevue After a Slow Morning</h3>
-              <p>Have breakfast at home, pack water, sunglasses, a light jacket, and a phone charger, then head out around 10:00-10:30 AM. Take US-2 through Monroe, Skykomish, and Stevens Pass unless live traffic strongly favors I-90 / US-97.</p>
+              <p>Breakfast at home, pack water and a light jacket, then leave around 10:00-10:30. Default to scenic US-2 unless traffic strongly favors I-90 / US-97.</p>
               <div class="badge-row">
                 <span class="badge">No painful early alarm</span>
                 <span class="badge">Check WSDOT before leaving</span>
@@ -432,8 +445,7 @@
             <div class="time">12:00 PM</div>
             <div>
               <h3>Optional Pass Stop, Not a Full Activity</h3>
-              <p>If the drive is smooth, take a 10-15 minute restroom/photo break near Stevens Pass or a safe US-2 pullout. Skip Deception Falls on this version unless you specifically want a forest stop; the better scenery time is later near Icicle Creek.</p>
-              <p class="note">This plan is built around afternoon and evening in Leavenworth, so keep the drive-out stop short.</p>
+              <p>Take a 10-15 minute restroom/photo break near Stevens Pass or a safe US-2 pullout. Save the real scenery time for Icicle Creek later.</p>
             </div>
           </article>
 
@@ -441,7 +453,7 @@
             <div class="time">1:00 PM</div>
             <div>
               <h3>Arrive, Park, and Get Oriented</h3>
-              <p>Try City Lots P1, P2, P3, or P4 first. If downtown is busy, use Willkommen Park & Ride and take the local shuttle. Front Street is not regular vehicle parking, so do not waste time circling the main street.</p>
+              <p>Try P1-P4 first. If downtown is busy, switch quickly to Willkommen Park & Ride. Do not waste time circling Front Street.</p>
               <div class="buttons">
                 <a class="button" href="https://leavenworth.org/parking/" target="_blank" rel="noreferrer">Official Parking Info</a>
                 <a class="button secondary" href="https://maps.google.com/?q=Leavenworth+WA+Parking" target="_blank" rel="noreferrer">Parking Map</a>
@@ -453,8 +465,7 @@
             <div class="time">1:20 PM</div>
             <div>
               <h3>Easy Lunch or Snack First</h3>
-              <p>Keep lunch quick so the afternoon stays flexible. Good choices: München Haus for sausages and mustard, Yodelin for a lighter bowl/sandwich, or a bakery snack if you want to save room for dinner.</p>
-              <p class="note">If coaster tickets are timed, eat before or after the ride depending on the slot you get.</p>
+              <p>Keep it quick: München Haus, Yodelin, or a bakery snack. Save room for a real dinner later.</p>
             </div>
           </article>
 
@@ -462,7 +473,7 @@
             <div class="time">2:15 PM</div>
             <div>
               <h3>Leavenworth Adventure Park: Alpine Coaster</h3>
-              <p>The "roller coaster" people mention is most likely the alpine coaster at Leavenworth Adventure Park. In the late-start version, make this the first big activity after arrival. Check hours the night before, buy tickets ahead if possible, and leave room for lines.</p>
+              <p>Make this the first big activity. Check hours, buy tickets ahead if possible, and leave room for lines.</p>
               <div class="badge-row">
                 <span class="badge">Main activity</span>
                 <span class="badge">Weather-dependent</span>
@@ -478,7 +489,7 @@
             <div class="time">3:30 PM</div>
             <div>
               <h3>Front Street, Shops, and Sweets</h3>
-              <p>Use mid-afternoon for the village itself: Front Street, the gazebo, ornament shops, nutcrackers, hats, tasting rooms, chocolate, and souvenirs. Add Gingerbread Factory or The Cheesemonger's Shop here so the plan feels more like Leavenworth and less like a commute.</p>
+              <p>Front Street, gazebo, ornament shops, nutcrackers, hats, tasting rooms, chocolate, and souvenirs. Add Gingerbread Factory or The Cheesemonger's Shop.</p>
             </div>
           </article>
 
@@ -486,7 +497,7 @@
             <div class="time">5:00 PM</div>
             <div>
               <h3>Waterfront Park Reset</h3>
-              <p>Walk from downtown to the Wenatchee River and spend 30-45 minutes in Waterfront Park. This is the reset after shops and people: shade, river sound, an easy pace, and a quieter feel than Front Street.</p>
+              <p>Walk 30-45 minutes by the Wenatchee River. This is the quiet reset after shops and crowds.</p>
             </div>
           </article>
 
@@ -494,8 +505,8 @@
             <div class="time">6:00 PM</div>
             <div>
               <h3>Icicle Creek in Evening Light</h3>
-              <p>Drive toward Leavenworth National Fish Hatchery, Icicle Creek Nature Trail, or a safe scenic pullout along Icicle Road. This is the right time to use the long summer daylight: cooler air, better light, and fewer reasons to rush.</p>
-              <p class="note">Keep it easy: 30-60 minutes of scenery and walking, not a major hike.</p>
+              <p>Drive toward the Fish Hatchery, Icicle Creek Nature Trail, or a safe Icicle Road pullout. Cooler air, better light, no rush.</p>
+              <p class="note">Keep it easy: scenery and a short walk, not a major hike.</p>
             </div>
           </article>
 
@@ -503,7 +514,7 @@
             <div class="time">7:15 PM</div>
             <div>
               <h3>Dinner in Town</h3>
-              <p>Come back into town for dinner instead of leaving too early. Pick Andreas Keller for a more traditional German dinner, München Haus if you want casual beer-garden energy, or Yodelin if you want something lighter before the drive home.</p>
+              <p>Pick Andreas Keller for classic German, München Haus for beer-garden casual, or Yodelin for something lighter.</p>
             </div>
           </article>
 
@@ -511,7 +522,7 @@
             <div class="time">8:30 PM</div>
             <div>
               <h3>Start the Drive Back</h3>
-              <p>Check WSDOT and Google Maps before leaving. In summer, this timing still gives you long evening light, and it avoids some of the earlier Sunday return pressure. Use US-2 if it looks reasonable; compare I-90 via US-97 if US-2 is red.</p>
+              <p>Check WSDOT and Google Maps. Use US-2 if reasonable; compare I-90 via US-97 if US-2 is red.</p>
             </div>
           </article>
 
@@ -519,7 +530,7 @@
             <div class="time">10:00 PM</div>
             <div>
               <h3>Arrive Back in Bellevue</h3>
-              <p>Normal return traffic puts you around 9:45-10:15 PM. This is a late day, but it makes better use of summer light and keeps the trip from starting like a chore.</p>
+              <p>Expect roughly 9:45-10:15 PM. Late, but much better use of summer light.</p>
             </div>
           </article>
         </div>
@@ -573,19 +584,19 @@
         <article class="photo-card town">
           <div>
             <h3>Front Street</h3>
-            <p>Use this as the main stroll-and-photo area: Alpine facades, flower boxes, patios, signs, and mountain backdrops all stack up in one compact walk.</p>
+          <p>Alpine facades, flower boxes, patios, signs, and mountain backdrops in one compact walk.</p>
           </div>
         </article>
         <article class="photo-card river">
           <div>
             <h3>Icicle Creek</h3>
-            <p>Add a nature break after town: granite, cold blue water, evergreens, and a very different pace from the main street.</p>
+          <p>Granite, cold blue water, evergreens, and a slower pace after town.</p>
           </div>
         </article>
         <article class="photo-card food">
           <div>
             <h3>Beer Garden Meal</h3>
-            <p>A casual sausage, pretzel, mustard, and local beer stop gives the day the Bavarian food moment people expect.</p>
+          <p>Sausage, pretzel, mustard, and local beer: the expected Bavarian food moment.</p>
           </div>
         </article>
       </div>
@@ -598,7 +609,7 @@
           <img src="https://munchenhaus.com/assets/img/homephoto-2025.jpg" alt="München Haus beer garden and Bavarian food in Leavenworth" loading="lazy">
           <div class="content">
             <h3>München Haus</h3>
-            <p>Best for the classic Leavenworth bite: charbroiled Bavarian sausages, lots of mustards, pretzels, local beer, and outdoor beer-garden seating.</p>
+            <p>Charbroiled sausages, mustards, pretzels, local beer, and outdoor beer-garden seating.</p>
             <a class="button" href="https://munchenhaus.com/" target="_blank" rel="noreferrer">View Menu</a>
           </div>
         </article>
@@ -607,7 +618,7 @@
           <img src="https://static.spotapps.co/website_images/ab_websites/455103_website_v1/social.jpg" alt="Gingerbread Factory sweets in Leavenworth" loading="lazy">
           <div class="content">
             <h3>Gingerbread Factory</h3>
-            <p>A sweet stop for gingerbread cookies, cupcakes, pastries, and take-home treats. It is easy to fit into the afternoon while walking downtown.</p>
+            <p>Gingerbread cookies, cupcakes, pastries, and easy take-home treats.</p>
             <a class="button" href="https://gingerbreadfactory.com/" target="_blank" rel="noreferrer">See Bakery</a>
           </div>
         </article>
@@ -616,7 +627,7 @@
           <img src="https://images.unsplash.com/photo-1452195100486-9cc805987862?auto=format&fit=crop&w=900&q=80" alt="Cheese board with bread and fruit" loading="lazy">
           <div class="content">
             <h3>The Cheesemonger's Shop</h3>
-            <p>Good for cheese, cured meats, crackers, pantry items, and an easy picnic-style snack for the car or a riverside break.</p>
+            <p>Cheese, cured meats, crackers, pantry items, and picnic-style car snacks.</p>
             <a class="button" href="https://cheesemongersshop.com/" target="_blank" rel="noreferrer">Browse Shop</a>
           </div>
         </article>
@@ -625,12 +636,12 @@
           <img src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=900&q=80" alt="Warm restaurant and tasting room interior" loading="lazy">
           <div class="content">
             <h3>Tasting Rooms & Small Shops</h3>
-            <p>Leave 30-45 minutes for the little stores around Front Street: ornament shops, nutcrackers, hats, wine tasting, chocolate, and souvenirs.</p>
+            <p>Ornaments, nutcrackers, hats, wine tasting, chocolate, and souvenirs around Front Street.</p>
             <a class="button" href="https://leavenworth.org/" target="_blank" rel="noreferrer">Explore Town</a>
           </div>
         </article>
       </div>
-      <div class="callout">For a summer Sunday day trip, keep food flexible: pick one casual afternoon bite, one sweet stop, and one real dinner. That gives the day flavor without turning it into a rushed checklist.</div>
+      <div class="callout">Simple food rhythm: quick afternoon bite, one sweet stop, real dinner before the drive home.</div>
     </section>
 
     <section class="section two-col">
