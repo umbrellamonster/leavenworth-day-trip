@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bellevue 到 Leavenworth 周日一日往返计划</title>
+  <style>
+    :root {
+      --ink: #1f2a25;
+      --muted: #66736d;
+      --paper: #fbfaf5;
+      --pine: #214f44;
+      --river: #2d7f93;
+      --sun: #f2b84b;
+      --berry: #b94e48;
+      --line: #e1ded3;
+      --soft: #f1eee5;
+      --white: #ffffff;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+      line-height: 1.58;
+    }
+
+    a { color: var(--river); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .hero {
+      min-height: 58vh;
+      display: grid;
+      align-items: end;
+      padding: 36px 22px;
+      color: var(--white);
+      background:
+        linear-gradient(180deg, rgba(20, 42, 36, .10) 0%, rgba(20, 42, 36, .82) 82%),
+        url("https://commons.wikimedia.org/wiki/Special:FilePath/Main_street_in_Leavenworth,_Washington_(2023-06-18)_(cropped).jpg") center/cover;
+    }
+
+    .hero-inner {
+      width: min(1080px, 100%);
+      margin: 0 auto;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      margin-bottom: 12px;
+      padding: 6px 10px;
+      border: 1px solid rgba(255,255,255,.42);
+      border-radius: 999px;
+      background: rgba(255,255,255,.12);
+      font-size: 14px;
+    }
+
+    h1 {
+      max-width: 860px;
+      margin: 0 0 12px;
+      font-size: clamp(34px, 7vw, 76px);
+      line-height: .98;
+      letter-spacing: 0;
+    }
+
+    .hero p {
+      max-width: 780px;
+      margin: 0;
+      font-size: clamp(17px, 2vw, 22px);
+      color: rgba(255,255,255,.9);
+    }
+
+    main {
+      width: min(1080px, calc(100% - 32px));
+      margin: 28px auto 60px;
+    }
+
+    .quick {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 26px;
+    }
+
+    .tile, .panel, .timeline-item, .stop {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: 0 8px 24px rgba(36, 50, 43, .06);
+    }
+
+    .tile { padding: 16px; }
+    .tile strong { display: block; font-size: 15px; color: var(--muted); }
+    .tile span { display: block; margin-top: 4px; font-size: 20px; font-weight: 760; }
+
+    .section {
+      margin-top: 30px;
+    }
+
+    h2 {
+      margin: 0 0 14px;
+      font-size: 28px;
+      letter-spacing: 0;
+    }
+
+    h3 {
+      margin: 0 0 6px;
+      font-size: 19px;
+      letter-spacing: 0;
+    }
+
+    .panel { padding: 22px; }
+
+    .route {
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 12px;
+    }
+
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 96px 1fr;
+      gap: 16px;
+      padding: 16px;
+    }
+
+    .time {
+      color: var(--pine);
+      font-weight: 780;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .note {
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .badge {
+      padding: 5px 9px;
+      border-radius: 999px;
+      background: var(--soft);
+      color: #39443f;
+      font-size: 13px;
+    }
+
+    .map-card {
+      overflow: hidden;
+    }
+
+    .map-visual {
+      min-height: 260px;
+      padding: 22px;
+      background:
+        radial-gradient(circle at 18% 18%, rgba(242,184,75,.45), transparent 24%),
+        linear-gradient(135deg, #dce8e3 0%, #f5efe0 52%, #d7e6ef 100%);
+      position: relative;
+    }
+
+    .map-line {
+      position: absolute;
+      left: 16%;
+      right: 15%;
+      top: 48%;
+      height: 6px;
+      background: var(--pine);
+      border-radius: 999px;
+      transform: rotate(-12deg);
+    }
+
+    .pin {
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--berry);
+      border: 3px solid var(--white);
+      box-shadow: 0 4px 12px rgba(0,0,0,.18);
+    }
+
+    .pin.bellevue { left: 12%; top: 54%; }
+    .pin.pass { left: 50%; top: 35%; background: var(--sun); }
+    .pin.leavenworth { right: 12%; top: 31%; background: var(--river); }
+
+    .map-label {
+      position: absolute;
+      font-weight: 760;
+      font-size: 14px;
+    }
+
+    .l1 { left: 7%; top: 66%; }
+    .l2 { left: 43%; top: 22%; }
+    .l3 { right: 6%; top: 22%; }
+
+    .map-card .panel { border: 0; border-top: 1px solid var(--line); box-shadow: none; border-radius: 0; }
+
+    .stops {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .stop {
+      padding: 18px;
+      min-height: 190px;
+    }
+
+    .stop .num {
+      display: inline-grid;
+      place-items: center;
+      width: 30px;
+      height: 30px;
+      margin-bottom: 12px;
+      border-radius: 50%;
+      background: var(--pine);
+      color: var(--white);
+      font-weight: 780;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    ul {
+      margin: 10px 0 0;
+      padding-left: 20px;
+    }
+
+    li { margin: 8px 0; }
+
+    .callout {
+      border-left: 4px solid var(--sun);
+      background: #fff7e3;
+      padding: 14px 16px;
+      border-radius: 6px;
+      margin-top: 14px;
+    }
+
+    .buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      min-height: 38px;
+      padding: 8px 12px;
+      border-radius: 6px;
+      background: var(--pine);
+      color: var(--white);
+      font-weight: 700;
+    }
+
+    .button.secondary {
+      background: var(--soft);
+      color: var(--ink);
+    }
+
+    footer {
+      width: min(1080px, calc(100% - 32px));
+      margin: 0 auto 36px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    @media (max-width: 850px) {
+      .quick, .route, .stops, .two-col { grid-template-columns: 1fr; }
+      .timeline-item { grid-template-columns: 1fr; gap: 4px; }
+      .hero { min-height: 62vh; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="eyebrow">Bellevue 出发 · Leavenworth 当天来回 · 按周日安排</div>
+      <h1>山路、巴伐利亚小镇、过山车和 Icicle Creek</h1>
+      <p>一个不赶但内容满的周日路线：早上穿过 Stevens Pass，午前到 Leavenworth，先玩 Alpine Coaster，再把小镇、河边步道和峡谷景色都收进去。</p>
+    </div>
+  </header>
+
+  <main>
+    <section class="quick" aria-label="行程摘要">
+      <div class="tile">
+        <strong>建议日期</strong>
+        <span>周日</span>
+      </div>
+      <div class="tile">
+        <strong>总驾驶</strong>
+        <span>约 5-6 小时</span>
+      </div>
+      <div class="tile">
+        <strong>核心玩法</strong>
+        <span>小镇 + Coaster</span>
+      </div>
+      <div class="tile">
+        <strong>节奏</strong>
+        <span>早出晚回</span>
+      </div>
+    </section>
+
+    <section class="section route">
+      <div>
+        <h2>推荐路线</h2>
+        <div class="timeline">
+          <article class="timeline-item">
+            <div class="time">07:30</div>
+            <div>
+              <h3>Bellevue 出发</h3>
+              <p>走 WA-520 / I-405 接 US-2，经 Monroe、Skykomish、Stevens Pass 到 Leavenworth。周日回程 US-2 容易在傍晚堵，宁可早点出发。</p>
+              <div class="badge-row">
+                <span class="badge">车上备水和零食</span>
+                <span class="badge">出门前看 WSDOT</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="timeline-item">
+            <div class="time">09:10</div>
+            <div>
+              <h3>短停：Deception Falls 或 Stevens Pass</h3>
+              <p>如果天气好，在 US-2 上停 15-25 分钟走一小段瀑布/林间步道；如果停车位紧张，就改在 Stevens Pass 拍照休息。</p>
+              <p class="note">这段只当“顺路加分”，不要为了它打乱后面的预约或停车。</p>
+            </div>
+          </article>
+
+          <article class="timeline-item">
+            <div class="time">10:45</div>
+            <div>
+              <h3>到 Leavenworth，先停车</h3>
+              <p>优先停 City Lot P1/P2/P3/P4，想省心可用 Willkommen Park & Ride 加镇内接驳。Front Street 已经不是普通车辆停车区，别把找车位的时间浪费在主街上。</p>
+              <div class="buttons">
+                <a class="button" href="https://leavenworth.org/parking/" target="_blank" rel="noreferrer">查看官方停车</a>
+                <a class="button secondary" href="https://maps.google.com/?q=Leavenworth+WA+Parking" target="_blank" rel="noreferrer">打开停车地图</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="timeline-item">
+            <div class="time">11:15</div>
+            <div>
+              <h3>Leavenworth Adventure Park：Alpine Coaster</h3>
+              <p>你说的“过山车”大概率就是 Leavenworth Adventure Park 的山地 Alpine Coaster。建议把它排在刚到的时候，体力好、排队也相对可控。出发前一天晚上确认开放时间，并尽量提前买票。</p>
+              <div class="badge-row">
+                <span class="badge">主项目：山地过山车</span>
+                <span class="badge">天气会影响开放</span>
+                <span class="badge">先玩再吃午饭</span>
+              </div>
+              <div class="buttons">
+                <a class="button" href="https://leavenworthadventurepark.com/" target="_blank" rel="noreferrer">查看 Adventure Park</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="timeline-item">
+            <div class="time">12:45</div>
+            <div>
+              <h3>午饭 + Front Street 逛小镇</h3>
+              <p>在 München Haus、Andreas Keller、Yodelin 或小镇随便选一家吃。饭后沿 Front Street、Gazebo、纪念品店慢慢走，留 60-90 分钟就够舒服。</p>
+            </div>
+          </article>
+
+          <article class="timeline-item">
+            <div class="time">14:30</div>
+            <div>
+              <h3>Waterfront Park 河边散步</h3>
+              <p>从镇中心走到 Wenatchee River 边，散步 30-45 分钟。这里很适合消食，也比主街安静，夏天有树荫和河景。</p>
+            </div>
+          </article>
+
+          <article class="timeline-item">
+            <div class="time">15:30</div>
+            <div>
+              <h3>Icicle Creek 景色：轻松版或加强版</h3>
+              <p>轻松版：开到 Leavenworth National Fish Hatchery / Icicle Creek Nature Trail 附近走 30-45 分钟。加强版：如果你想多看峡谷，开 Icicle Road 往 Icicle Gorge 方向，但当天往返不建议走完整长线，除非你愿意晚回。</p>
+              <p class="note">如果路况、天气或体力不理想，就把这段换成镇上咖啡和甜点。</p>
+            </div>
+          </article>
+
+          <article class="timeline-item">
+            <div class="time">17:00</div>
+            <div>
+              <h3>早点回 Bellevue</h3>
+              <p>建议 17:00 左右离开 Leavenworth。若 US-2 西行已明显变红，可在 Leavenworth 吃早晚饭、等到 18:30 后再走，或者查 I-90 经 Blewett/Snoqualmie 的备选路线。</p>
+            </div>
+          </article>
+
+          <article class="timeline-item">
+            <div class="time">19:45</div>
+            <div>
+              <h3>回到 Bellevue</h3>
+              <p>正常路况约晚 7:30-8:30 到家；遇到周日回程堵车，可能接近 9 点。</p>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <aside class="map-card tile" aria-label="路线示意">
+        <div class="map-visual">
+          <div class="map-line"></div>
+          <div class="pin bellevue"></div>
+          <div class="pin pass"></div>
+          <div class="pin leavenworth"></div>
+          <div class="map-label l1">Bellevue</div>
+          <div class="map-label l2">Stevens Pass</div>
+          <div class="map-label l3">Leavenworth</div>
+        </div>
+        <div class="panel">
+          <h3>导航建议</h3>
+          <p>默认走 US-2，因为沿途景色更好，也正好把 Stevens Pass 放进行程。回程前查一次实时交通，如果 US-2 堵得严重，再考虑经 US-97 / I-90 绕回。</p>
+          <div class="buttons">
+            <a class="button" href="https://maps.google.com/?saddr=Bellevue,+WA&daddr=Leavenworth,+WA" target="_blank" rel="noreferrer">Google Maps 路线</a>
+            <a class="button secondary" href="https://wsdot.com/Travel/Real-time/Map/" target="_blank" rel="noreferrer">WSDOT 实时路况</a>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="section">
+      <h2>一定要放进去的点</h2>
+      <div class="stops">
+        <article class="stop">
+          <div class="num">1</div>
+          <h3>Leavenworth Adventure Park</h3>
+          <p>主打 Alpine Coaster，适合作为当天第一个“大项目”。建议预约或提前购票，并检查身高、年龄、双人乘坐规则。</p>
+        </article>
+        <article class="stop">
+          <div class="num">2</div>
+          <h3>Front Street 小镇区</h3>
+          <p>巴伐利亚风格建筑、商店、甜点、啤酒花园都集中在这里。午饭后散步最好，不用专门开车移动。</p>
+        </article>
+        <article class="stop">
+          <div class="num">3</div>
+          <h3>Icicle Creek / Waterfront</h3>
+          <p>把山水景色补齐：先河边轻松走，再视体力开去 Icicle Creek。当天来回不建议塞太硬的徒步。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section two-col">
+      <div class="panel">
+        <h2>出发前检查</h2>
+        <ul>
+          <li>周六晚上确认 Adventure Park 周日开放时间、票价和是否需要预约。</li>
+          <li>周日早上看 WSDOT：US-2 Stevens Pass、Monroe/Sultan 一带是否有事故或施工。</li>
+          <li>查 Leavenworth 天气；带薄外套，山口和河边会比 Bellevue 凉。</li>
+          <li>车里放水、墨镜、防晒、充电线、轻便鞋。</li>
+          <li>如果带小朋友或不想排队，Adventure Park 放第一站，不要下午才去。</li>
+        </ul>
+      </div>
+
+      <div class="panel">
+        <h2>停车策略</h2>
+        <ul>
+          <li>想离镇中心近：先试 P1/P2/P3/P4，按小时或日费付费。</li>
+          <li>想省心：停 Willkommen Park & Ride，再搭镇内 shuttle。</li>
+          <li>不要执着 Front Street，官方说明 Front Street 停车已对车辆永久关闭。</li>
+          <li>周末中午最难找车位，所以最好 11 点前到。</li>
+        </ul>
+        <div class="callout">官方停车页显示，镇内付费停车通常按季节/节假日浮动；停车场长停日费区间约 $10-$30，街边短停有时间限制。出发当天以现场和官方页为准。</div>
+      </div>
+    </section>
+
+    <section class="section two-col">
+      <div class="panel">
+        <h2>如果天气不好</h2>
+        <ul>
+          <li>Adventure Park 若不开：改成 Nutcracker Museum、小镇咖啡甜点、酒庄/啤酒屋、商店慢逛。</li>
+          <li>河边步道太湿：缩短 Waterfront Park，把 Icicle Creek 换成车窗观景。</li>
+          <li>山口路况差：直接改 I-90/Snoqualmie 方向玩 North Bend 或 Snoqualmie Falls，不硬冲 US-2。</li>
+        </ul>
+      </div>
+
+      <div class="panel">
+        <h2>时间弹性</h2>
+        <ul>
+          <li>想轻松：删掉 Deception Falls，只做小镇、Coaster、Waterfront。</li>
+          <li>想多拍照：Deception Falls + Stevens Pass 都停，但午饭会晚一点。</li>
+          <li>想少堵车：16:30 前离开，或者吃完早晚饭 18:30 后离开。</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>资料参考：<a href="https://leavenworth.org/" target="_blank" rel="noreferrer">Leavenworth Chamber 官方游客页</a>、<a href="https://leavenworth.org/parking/" target="_blank" rel="noreferrer">Leavenworth 官方停车信息</a>、<a href="https://wsdot.com/Travel/Real-time/Map/" target="_blank" rel="noreferrer">WSDOT 实时路况</a>、<a href="https://leavenworthadventurepark.com/" target="_blank" rel="noreferrer">Leavenworth Adventure Park</a>、<a href="https://commons.wikimedia.org/wiki/File:Main_street_in_Leavenworth,_Washington_(2023-06-18)_(cropped).jpg" target="_blank" rel="noreferrer">封面照片</a>。本计划按 2026-06-13 可查信息整理；出发当天请再核对开放、天气和道路。</p>
+  </footer>
+</body>
+</html>
